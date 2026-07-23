@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AutoCare – Customer</title>
+<link rel="stylesheet" href="css/Csecondary.css">
+<link rel="stylesheet" href="css/customerstyle1.css">
+</head>
+<body>
+<nav class="sb">
+  <div class="sb-logo"><div class="ico">🔧</div><span>AutoCare</span><span class="tag">CUSTOMER</span></div>
+  <div class="sb-sec">Main</div>
+  <button class="nl on" onclick="go('dashboard')"><span class="ni">🏠</span>Dashboard</button>
+  <button class="nl" onclick="go('booking')"><span class="ni">📅</span>Book Service</button>
+  <button class="nl" onclick="go('bookings')"><span class="ni">📋</span>My Bookings</button>
+  <button class="nl" onclick="go('tracking')"><span class="ni">📍</span>Live Tracking</button>
+  <button class="nl" onclick="go('history')"><span class="ni">🕐</span>Service History</button>
+  <div class="sb-sec">Account</div>
+  <button class="nl" onclick="go('vehicles')"><span class="ni">🚗</span>My Vehicles</button>
+  <button class="nl" onclick="go('payments')"><span class="ni">💳</span>Payments</button>
+  <button class="nl" onclick="go('feedback')"><span class="ni">⭐</span>Feedback</button>
+  <button class="nl" onclick="go('complaints')"><span class="ni">📢</span>Complaints</button>
+  <button class="nl" onclick="go('notifs')"><span class="ni">🔔</span>Notifications</button>
+  <button class="nl" onclick="go('profile')"><span class="ni">👤</span>Profile</button>
+  <div class="sb-foot">
+    <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px">
+      <div class="av" id="sbAv">R</div>
+      <div><div style="font-size:13px;font-weight:600;color:var(--text)" id="sbN">–</div><div style="font-size:11px;color:var(--sub)" id="sbE">–</div></div>
+    </div>
+    <button class="btn btn-o btn-sm" style="width:100%" onclick="logout()">Sign Out</button>
+  </div>
+</nav>
+
+<div class="main">
+  <div class="topbar">
+    <h1 id="ptitle">Dashboard</h1>
+    <div class="nb-btn" onclick="go('notifs')">🔔<span class="nbadge" id="nb" style="display:none">0</span></div>
+  </div>
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div class="page on" id="page-dashboard">
+      <div class="stats">
+        <div class="stat bl"><div class="slbl">My Vehicles</div><div class="sval" id="dV">–</div><div class="ssub">Registered</div><div class="sico">🚗</div></div>
+        <div class="stat or"><div class="slbl">Active Bookings</div><div class="sval" id="dA">–</div><div class="ssub">Pending / In Progress</div><div class="sico">📅</div></div>
+        <div class="stat gr"><div class="slbl">Completed</div><div class="sval" id="dC">–</div><div class="ssub">Total services done</div><div class="sico">✅</div></div>
+        <div class="stat pu"><div class="slbl">Unread Notifs</div><div class="sval" id="dN">–</div><div class="ssub">Notifications</div><div class="sico">🔔</div></div>
+      </div>
+      <div class="g2">
+        <div class="card"><div class="ch"><h3>Recent Bookings</h3><button class="btn btn-o btn-sm" onclick="go('bookings')">View All</button></div><div class="cb" id="dRec"><div class="emp"><div class="eico">📋</div><h3>No bookings yet</h3></div></div></div>
+        <div class="card"><div class="ch"><h3>Quick Actions</h3></div><div class="cb">
+          <button class="btn btn-p mb3" style="width:100%" onclick="go('booking')">📅 Book a Service</button>
+          <button class="btn btn-o mb3" style="width:100%" onclick="go('vehicles')">🚗 Manage Vehicles</button>
+          <button class="btn btn-o mb3" style="width:100%" onclick="go('payments')">💳 View Payments</button>
+          <button class="btn btn-o" style="width:100%" onclick="go('complaints')">📢 Raise Complaint</button>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- VEHICLES -->
+    <div class="page" id="page-vehicles">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:14px"><button class="btn btn-p btn-sm" onclick="openVM()">+ Add Vehicle</button></div>
+      <div class="vg" id="vGrid"><div class="emp"><div class="eico">🚗</div><h3>No vehicles yet</h3><p>Add your car or bike to get started</p></div></div>
+    </div>
+
+    <!-- BOOK SERVICE -->
+    <div class="page" id="page-booking">
+      <div class="g2" style="align-items:start">
+        <div>
+          <div class="card mb4">
+            <div class="ch"><h3>① Select Your Vehicle</h3></div>
+            <div class="cb"><div class="fg" style="margin:0"><select id="bkV" onchange="loadSvcs()"><option value="">-- Choose a vehicle --</option></select></div></div>
+          </div>
+          <div class="card mb4">
+            <div class="ch"><h3>② Choose Service</h3></div>
+            <div class="cb"><div class="sg" id="svcG"><p style="color:var(--sub);font-size:13px">Select a vehicle first to see services</p></div></div>
+          </div>
+          <div class="card">
+            <div class="ch"><h3>③ Date, Time & Address</h3></div>
+            <div class="cb">
+              <div class="fr2 mb4">
+                <div class="fg" style="margin:0"><label>Date</label><input type="date" id="bkD"></div>
+                <div class="fg" style="margin:0"><label>Time</label><input type="time" id="bkT"></div>
+              </div>
+              <div class="fg"><label>Pickup Address</label><input id="bkAddr" placeholder="Enter your full pickup address"></div>
+              <div class="fg" style="margin:0"><label>Notes (optional)</label><textarea id="bkNt" placeholder="Special instructions for the mechanic..."></textarea></div>
+            </div>
+          </div>
+        </div>
+        <!-- RIGHT: Summary + ALWAYS VISIBLE submit button -->
+        <div style="position:sticky;top:62px">
+          <div class="card">
+            <div class="ch"><h3>📊 Booking Summary</h3></div>
+            <div class="cb">
+              <div class="sum mb4" id="sumBox"><p style="color:var(--muted);font-size:12px;text-align:center;padding:14px 0">Select vehicle and service to see summary</p></div>
+              <button class="bk-btn" onclick="confirmBk()">📅 Confirm Booking</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MY BOOKINGS -->
+    <div class="page" id="page-bookings">
+      <select class="fsel" id="bkF" onchange="filterBk()"><option value="">All Status</option><option>PENDING</option><option>CONFIRMED</option><option>IN_PROGRESS</option><option>COMPLETED</option><option>CANCELLED</option></select>
+      <div class="card"><div class="tw"><table>
+        <thead><tr><th>Booking #</th><th>Service</th><th>Vehicle</th><th>Date</th><th>Mechanic</th><th>Status</th><th>Cost</th><th>Actions</th></tr></thead>
+        <tbody id="bkTbl"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- TRACKING -->
+    <div class="page" id="page-tracking">
+      <div class="card mb4"><div class="ch"><h3>Track Your Booking</h3></div><div class="cb"><div class="fg" style="margin:0;max-width:310px"><label>Select Booking</label><select id="trkSel" onchange="renderTrack()"><option value="">-- Select --</option></select></div></div></div>
+      <div id="trkPanel" style="display:none"><div class="g2">
+        <div class="card"><div class="ch"><h3>Status Timeline</h3></div><div class="cb"><div class="tw2" id="trkSteps"></div></div></div>
+        <div class="card"><div class="ch"><h3>Booking Details</h3></div><div class="cb" id="trkInfo"></div></div>
+      </div></div>
+    </div>
+
+    <!-- HISTORY -->
+    <div class="page" id="page-history">
+      <div class="card"><div class="tw"><table>
+        <thead><tr><th>Booking #</th><th>Service</th><th>Vehicle</th><th>Completed</th><th>Mechanic</th><th>Final Cost</th><th>Invoice</th><th>Rate</th></tr></thead>
+        <tbody id="hisTbl"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- PAYMENTS -->
+    <div class="page" id="page-payments">
+      <div class="card"><div class="tw"><table>
+        <thead><tr><th>Transaction ID</th><th>Booking #</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th></tr></thead>
+        <tbody id="payTbl"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div class="page" id="page-feedback">
+      <div class="g2">
+        <div class="card"><div class="ch"><h3>Rate a Service</h3></div><div class="cb">
+          <div class="fg"><label>Completed Booking</label><select id="fbBk"><option value="">-- Select --</option></select></div>
+          <div class="fg"><label>Your Rating</label><div class="stars"><span class="star" onclick="rate(1)">★</span><span class="star" onclick="rate(2)">★</span><span class="star" onclick="rate(3)">★</span><span class="star" onclick="rate(4)">★</span><span class="star" onclick="rate(5)">★</span></div></div>
+          <div class="fg" style="margin-bottom:14px"><label>Review</label><textarea id="fbRev" placeholder="Share your experience..."></textarea></div>
+          <button class="btn btn-p" onclick="submitFB()">Submit Feedback</button>
+        </div></div>
+        <div class="card"><div class="ch"><h3>My Reviews</h3></div><div class="cb" id="myFBs"><div class="emp"><div class="eico">⭐</div><h3>No reviews yet</h3></div></div></div>
+      </div>
+    </div>
+
+    <!-- COMPLAINTS -->
+    <div class="page" id="page-complaints">
+      <div class="g2">
+        <div class="card"><div class="ch"><h3>Raise a Complaint</h3></div><div class="cb">
+          <div class="fg"><label>Related Booking (optional)</label><select id="cBk"><option value="">-- None --</option></select></div>
+          <div class="fg"><label>Subject</label><input id="cSub" placeholder="Brief description of your issue"></div>
+          <div class="fg" style="margin-bottom:14px"><label>Description</label><textarea id="cDesc" placeholder="Describe in detail..."></textarea></div>
+          <button class="btn btn-p" onclick="submitCmp()">Submit Complaint</button>
+        </div></div>
+        <div class="card"><div class="ch"><h3>My Complaints</h3></div><div class="cb" id="myCmps"><div class="emp"><div class="eico">📢</div><h3>No complaints</h3></div></div></div>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="page" id="page-notifs">
+      <div class="card"><div class="ch"><h3>Notifications</h3><button class="btn btn-o btn-sm" onclick="markAll()">Mark All Read</button></div><div class="cb" id="notifList"><div class="emp"><div class="eico">🔔</div><h3>No notifications</h3></div></div></div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="page" id="page-profile">
+      <div class="g2">
+        <div class="card"><div class="ch"><h3>Personal Information</h3></div><div class="cb">
+          <div class="fg"><label>Full Name</label><input id="pN"></div>
+          <div class="fg"><label>Email</label><input id="pE" disabled style="opacity:.5;cursor:not-allowed"></div>
+          <div class="fg"><label>Phone</label><input id="pPh"></div>
+          <div class="fg" style="margin-bottom:14px"><label>Address</label><input id="pA"></div>
+          <button class="btn btn-p" onclick="saveProf()">Save Changes</button>
+        </div></div>
+        <div class="card"><div class="ch"><h3>Change Password</h3></div><div class="cb">
+          <div class="fg"><label>Current Password</label><input type="password" id="pC"></div>
+          <div class="fg"><label>New Password</label><input type="password" id="pNw"></div>
+          <div class="fg" style="margin-bottom:14px"><label>Confirm New Password</label><input type="password" id="pCn"></div>
+          <button class="btn btn-p" onclick="chPass()">Update Password</button>
+        </div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="ov" id="vOv">
+  <div class="modal">
+    <h2 id="vMT">Add Vehicle</h2><input type="hidden" id="vId">
+    <div class="fr2">
+      <div class="fg" style="margin:0"><label>Make</label><input id="vMk" placeholder="Honda"></div>
+      <div class="fg" style="margin:0"><label>Model</label><input id="vMo" placeholder="City"></div>
+    </div>
+    <div style="height:12px"></div>
+    <div class="fr2">
+      <div class="fg" style="margin:0"><label>Year</label><input type="number" id="vYr" placeholder="2021"></div>
+      <div class="fg" style="margin:0"><label>Type</label><select id="vTy"><option value="CAR">Car</option><option value="BIKE">Bike</option><option value="SCOOTER">Scooter</option><option value="SUV">SUV</option><option value="TRUCK">Truck</option></select></div>
+    </div>
+    <div style="height:12px"></div>
+    <div class="fr2">
+      <div class="fg" style="margin:0"><label>Reg. Number</label><input id="vRg" placeholder="MH12AB1234"></div>
+      <div class="fg" style="margin:0"><label>Color</label><input id="vCo" placeholder="White"></div>
+    </div>
+    <div style="height:12px"></div>
+    <div class="fr2">
+      <div class="fg" style="margin:0"><label>Fuel</label><select id="vFu"><option>Petrol</option><option>Diesel</option><option>EV</option><option>CNG</option></select></div>
+      <div class="fg" style="margin:0"><label>Mileage (km)</label><input type="number" id="vMi" placeholder="15000"></div>
+    </div>
+    <div class="mf"><button class="btn btn-o" onclick="cOv('vOv')">Cancel</button><button class="btn btn-p" onclick="saveVeh()">Save Vehicle</button></div>
+  </div>
+</div>
+
+<div class="ov" id="payOv">
+  <div class="modal" style="max-width:390px">
+    <h2>Make Payment</h2><input type="hidden" id="pyId">
+    <div class="sum mb4">
+      <div class="sum-row"><span class="lbl">Booking</span><span class="val" id="pyNum">–</span></div>
+      <div class="sum-row"><span class="lbl">Amount Due</span><span class="val" id="pyAmt" style="color:var(--blue);font-size:15px">–</span></div>
+    </div>
+    <div class="fg"><label>Payment Method</label><select id="pyM"><option value="UPI">UPI</option><option value="CREDIT_CARD">Credit Card</option><option value="DEBIT_CARD">Debit Card</option><option value="NET_BANKING">Net Banking</option><option value="CASH">Cash</option></select></div>
+    <div class="fg" style="margin:0"><label>Reference / UTR (optional)</label><input id="pyR" placeholder="Transaction reference"></div>
+    <div class="mf"><button class="btn btn-o" onclick="cOv('payOv')">Cancel</button><button class="btn btn-g" onclick="doPay()">Pay Now ✓</button></div>
+  </div>
+</div>
+
+<div class="tc" id="tc"></div>
+
+<script src="js/customer.js"></script>
+</body>
+</html>

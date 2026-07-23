@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AutoCare – Login & Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   AUTOCARE DESIGN SYSTEM
+   Workshop / service-ticket aesthetic:
+   pale grey "shop floor" background, near-black
+   ink, amber signage accent (toolbox / hazard tape),
+   monospace used for labels like a job-card stamp.
+   ============================================ */
+:root{
+  --paper:         #EEEFEA;
+  --paper-raised:  #FFFFFF;
+  --ink:           #3868c9;
+  --text-soft:     #626d83;
+  --line:          #DEDFD8;
+  --accent:        #2563EB;
+  --accent-dark:   #1a42b0;
+  --accent-dim:    rgba(39, 82, 176, 0.14);
+  --shadow-lift:   0 10px 32px rgba(20,20,20,.10), 0 2px 6px rgba(20,20,20,.06);
+
+  --f-display: 'Inter', sans-serif;
+  --f-body:    'Inter', sans-serif;
+  --f-mono:    'Space Mono', monospace;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px 16px;
+  background:var(--paper);
+  font-family:var(--f-body);
+  color:var(--ink);
+}
+
+/* ── Brand mark ─────────────────────────── */
+.brand-mark{
+  width:44px; height:44px;
+  flex:0 0 auto;
+  display:flex; align-items:center; justify-content:center;
+  background:var(--ink);
+  color:#fff;
+  border-radius:9px;
+  font-family:var(--f-mono);
+  font-weight:700;
+  font-size:15px;
+  letter-spacing:.02em;
+}
+
+/* ── Buttons ─────────────────────────────── */
+.btn{
+  font-family:var(--f-body);
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.01em;
+  border-radius:9px;
+  padding:12px 20px;
+  border:1.5px solid transparent;
+  cursor:pointer;
+  transition:.15s ease;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.btn:active{ transform:translateY(1px); }
+.btn:disabled{ opacity:.7; cursor:default; }
+
+.btn-primary{
+  background:var(--ink);
+  color:#fff;
+}
+.btn-primary:hover:not(:disabled){ background:#000; }
+
+/* ── Inline loading spinner (inside buttons) ── */
+.spinner{
+  width:14px; height:14px;
+  border:2px solid rgba(255,255,255,.35);
+  border-top-color:#fff;
+  border-radius:50%;
+  display:inline-block;
+  animation:spin .65s linear infinite;
+  vertical-align:-2px;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+/* ── Toasts ──────────────────────────────── */
+#toastBox{
+  position:fixed;
+  top:22px; right:24px;
+  display:flex; flex-direction:column; gap:10px;
+  z-index:999;
+}
+.toast{
+  display:flex; align-items:center; gap:10px;
+  background:var(--paper-raised);
+  border:1px solid var(--line);
+  border-left:3px solid var(--accent);
+  box-shadow:var(--shadow-lift);
+  border-radius:9px;
+  padding:12px 16px;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--ink);
+  min-width:220px;
+  max-width:340px;
+  animation:toastIn .2s ease;
+}
+.toast.s{ border-left-color:#1E8E5A; }
+.toast.e{ border-left-color:#D64545; }
+@keyframes toastIn{
+  from{ opacity:0; transform:translateY(-6px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+</style>
+<style>
+body{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px 16px; }
+.back-home{ position:fixed; top:22px; left:24px; font-size:13.5px; font-weight:600; color:var(--text-soft); display:flex; align-items:center; gap:6px; text-decoration:none; }
+.back-home:hover{ color:var(--ink); }
+
+.auth-card{ background:var(--paper-raised); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow-lift); padding:38px 36px; width:100%; max-width:440px; }
+.auth-logo{ display:flex; align-items:center; gap:12px; margin-bottom:26px; }
+
+.tabs{ display:flex; background:var(--paper); border-radius:10px; padding:4px; gap:4px; margin-bottom:26px; border:1px solid var(--line); }
+.tab{ flex:1; padding:10px; border:none; background:none; color:var(--text-soft); cursor:pointer; border-radius:8px; font-family:var(--f-body); font-size:13px; font-weight:700; letter-spacing:.02em; transition:.2s; }
+.tab.on{ background:var(--ink); color:#fff; }
+
+.form-title{ font-family:var(--f-display); font-size:20px; text-transform:uppercase; letter-spacing:.01em; color:var(--ink); margin-bottom:6px; font-weight:800; }
+.form-sub{ font-size:13px; color:var(--text-soft); margin-bottom:22px; }
+.fg{ margin-bottom:15px; }
+.fg label{ display:block; font-family:var(--f-mono); font-size:11px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--text-soft); margin-bottom:6px; }
+.fg input{ width:100%; padding:11px 14px; border:1.5px solid var(--line); border-radius:9px; font-family:var(--f-body); font-size:14px; color:var(--ink); background:var(--paper-raised); outline:none; transition:.2s; }
+.fg input:focus{ border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-dim); }
+.fg input::placeholder{ color:#9aa2b0; }
+
+.switch-link{ text-align:center; margin-top:18px; font-size:13px; color:var(--text-soft); }
+.switch-link a{ color:var(--accent-dark); font-weight:700; cursor:pointer; }
+.switch-link a:hover{ text-decoration:underline; }
+
+#redirScreen{ display:none; text-align:center; padding:20px 0; }
+.redir-spinner{ width:52px; height:52px; border:3px solid var(--line); border-top-color:var(--accent); border-radius:50%; animation:spin .65s linear infinite; margin:0 auto 18px; }
+.redir-title{ font-family:var(--f-display); font-size:18px; text-transform:uppercase; color:var(--ink); margin-bottom:6px; font-weight:800; }
+.redir-sub{ font-size:13px; color:var(--text-soft); margin-bottom:6px; }
+.redir-dest{ font-family:var(--f-mono); font-size:14px; font-weight:600; color:var(--accent-dark); }
+</style>
+</head>
+<body>
+<a class="back-home" href="home.html">← Back to AutoCare</a>
+
+<div class="auth-card" id="mainCard">
+
+  <div class="auth-logo">
+    <span class="brand-mark">AC</span>
+    <div>
+      <h3 style="margin:0;">AutoCare</h3>
+      <p style="font-size:12px; color:var(--text-soft); margin:0;">Vehicle Service Management</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" onclick="showTab('login')">Login</button>
+    <button class="tab" onclick="showTab('register')">Register</button>
+  </div>
+
+  <!-- ═══ LOGIN ═══ -->
+  <div id="loginSection">
+    <div class="form-title">Welcome Back</div>
+    <div class="form-sub">Sign in to your account</div>
+
+    <div class="fg"><label>Email</label><input id="lEmail" type="email" placeholder="Enter email"></div>
+    <div class="fg"><label>Password</label><input id="lPass" type="password" placeholder="Enter password"></div>
+
+    <button class="btn btn-primary" style="width:100%; margin-top:4px;" id="loginBtn" onclick="doLogin()">Login</button>
+    <div class="switch-link">Don't have an account? <a onclick="showTab('register')">Register here</a></div>
+  </div>
+
+  <!-- ═══ REGISTER ═══ -->
+  <div id="registerSection" style="display:none">
+    <div class="form-title">Create Account</div>
+    <div class="form-sub">Fill in your details below</div>
+
+    <div class="fg"><label>Name</label><input id="rName" type="text" placeholder="Enter name"></div>
+    <div class="fg"><label>Email</label><input id="rEmail" type="email" placeholder="Enter email"></div>
+
+    <div class="fg" style="position:relative">
+      <label>Password</label>
+      <input id="rPass" type="password" placeholder="Enter password" style="padding-right:44px">
+      <button type="button" onclick="togglePwd()" style="position:absolute;right:12px;top:33px;background:none;border:none;cursor:pointer;font-size:17px;color:#9aa2b0;" id="eyeBtn">👁️</button>
+    </div>
+
+    <div class="fg"><label>Phone</label><input id="rPhone" type="tel" placeholder="Enter phone" maxlength="10"></div>
+
+    <div class="fg">
+      <label>Address</label>
+      <input id="rAddress" type="text" placeholder="Enter address">
+    </div>
+
+    <button class="btn btn-primary" style="width:100%; margin-top:4px;" id="registerBtn" onclick="doRegister()">Register</button>
+    <div class="switch-link">Already have an account? <a onclick="showTab('login')">Login here</a></div>
+  </div>
+
+  <!-- ═══ REDIRECT ═══ -->
+  <div id="redirScreen">
+    <div class="redir-spinner" id="rdSpinner"></div>
+    <div class="redir-title" id="rdTitle">Success!</div>
+    <div class="redir-sub">Redirecting you to</div>
+    <div class="redir-dest" id="rdDest"></div>
+  </div>
+
+</div>
+<div id="toastBox"></div>
+
+<script src="js/login.js"></script>
+</body>
+</html>

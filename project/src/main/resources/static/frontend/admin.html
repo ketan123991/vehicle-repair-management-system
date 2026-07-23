@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AutoCare – Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/adminStyle.css">
+</head>
+<body>
+<nav class="sb">
+  <div class="sb-logo"><div class="ico">⚙️</div><span>AutoCare</span><span class="tag">ADMIN</span></div>
+  <div class="sb-sec">Overview</div>
+  <button class="nl on" onclick="go('dashboard')"><span class="ni">📊</span>Dashboard</button>
+  <button class="nl" onclick="go('reports')"><span class="ni">📈</span>Reports</button>
+  <div class="sb-sec">Management</div>
+  <button class="nl" onclick="go('bookings')"><span class="ni">📋</span>Bookings</button>
+  <button class="nl" onclick="go('mechanics')"><span class="ni">🔧</span>Mechanics</button>
+  <button class="nl" onclick="go('customers')"><span class="ni">👥</span>Customers</button>
+  <button class="nl" onclick="go('vehicles')"><span class="ni">🚗</span>Vehicles</button>
+  <div class="sb-sec">Operations</div>
+  <button class="nl" onclick="go('services')"><span class="ni">🛠</span>Services</button>
+  <button class="nl" onclick="go('complaints')"><span class="ni">📢</span>Complaints</button>
+  <button class="nl" onclick="go('feedback')"><span class="ni">⭐</span>Feedback</button>
+  <button class="nl" onclick="go('notifications')"><span class="ni">📡</span>Notifications</button>
+  <div class="sb-foot">
+    <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px">
+      <div class="av" id="sbAv">A</div>
+      <div><div style="font-size:13px;font-weight:600;color:var(--text)" id="sbN">Admin</div><div style="font-size:11px;color:var(--sub)" id="sbE">–</div></div>
+    </div>
+    <button class="btn btn-o btn-sm" style="width:100%" onclick="logout()">Sign Out</button>
+  </div>
+</nav>
+<div class="main">
+  <div class="topbar">
+    <h1 id="ptitle">Dashboard</h1>
+    <button class="btn btn-o btn-sm" onclick="go(CUR)">↻ Refresh</button>
+  </div>
+  <div class="content">
+
+    <!-- DASHBOARD -->
+    <div class="page on" id="page-dashboard">
+      <div class="stats">
+        <div class="stat bl"><div class="slbl">Total Bookings</div><div class="sval" id="dTB">–</div><div class="ssub" id="dTBs">–</div><div class="sico">📋</div></div>
+        <div class="stat or"><div class="slbl">Pending</div><div class="sval" id="dPB">–</div><div class="ssub">Awaiting action</div><div class="sico">⏳</div></div>
+        <div class="stat pu"><div class="slbl">In Progress</div><div class="sval" id="dIP">–</div><div class="ssub">Active now</div><div class="sico">🔧</div></div>
+        <div class="stat gr"><div class="slbl">Today Revenue</div><div class="sval" id="dTR">–</div><div class="ssub">₹ earned today</div><div class="sico">💰</div></div>
+        <div class="stat cy"><div class="slbl">Customers</div><div class="sval" id="dCU">–</div><div class="ssub" id="dCUs">–</div><div class="sico">👥</div></div>
+        <div class="stat rd"><div class="slbl">Open Complaints</div><div class="sval" id="dOC">–</div><div class="ssub">Need attention</div><div class="sico">📢</div></div>
+      </div>
+      <div class="g2 mb4">
+        <div class="card"><div class="ch"><h3>Booking Breakdown</h3></div><div class="cb" id="brkDown"></div></div>
+        <div class="card"><div class="ch"><h3>Top Services</h3></div><div class="cb" id="topSvcs"></div></div>
+      </div>
+      <div class="card">
+        <div class="ch"><h3>Recent Bookings</h3><button class="btn btn-o btn-sm" onclick="go('bookings')">View All</button></div>
+        <div class="tw"><table>
+          <thead><tr><th>Booking #</th><th>Customer</th><th>Service</th><th>Date</th><th>Mechanic</th><th>Status</th><th>Cost</th><th>Actions</th></tr></thead>
+          <tbody id="dashBkTbl"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- REPORTS -->
+    <div class="page" id="page-reports">
+      <div class="g3 mb4">
+        <div class="card"><div class="ch"><h3>Today</h3></div><div class="cb"><div style="font-size:24px;font-weight:800;color:var(--green)" id="todayRev">–</div><div style="font-size:11px;color:var(--sub)">Revenue today</div></div></div>
+        <div class="card"><div class="ch"><h3>This Month</h3></div><div class="cb"><div style="font-size:24px;font-weight:800;color:var(--blue)" id="monthRev">–</div><div style="font-size:11px;color:var(--sub)">Monthly revenue</div></div></div>
+        <div class="card"><div class="ch"><h3>All Time</h3></div><div class="cb"><div style="font-size:24px;font-weight:800;color:var(--purple)" id="totalRev">–</div><div style="font-size:11px;color:var(--sub)">Total revenue</div></div></div>
+      </div>
+      <div class="card mb4">
+        <div class="ch"><h3>Revenue Report</h3>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <input type="date" id="repFrom" class="fsel" style="padding:7px 10px">
+            <span style="color:var(--sub);font-size:12px">to</span>
+            <input type="date" id="repTo" class="fsel" style="padding:7px 10px">
+            <button class="btn btn-b btn-sm" onclick="loadRevReport()">Generate</button>
+          </div>
+        </div>
+        <div class="cb"><div class="bc" id="revChart"></div><div class="tw" id="revTable"></div></div>
+      </div>
+      <div class="g2">
+        <div class="card"><div class="ch"><h3>Most Used Services</h3></div><div class="cb" id="topSvcList"></div></div>
+        <div class="card"><div class="ch"><h3>Mechanic Workload</h3></div><div class="cb" id="mechLoad"></div></div>
+      </div>
+    </div>
+
+    <!-- BOOKINGS -->
+    <div class="page" id="page-bookings">
+      <div class="frow">
+        <select class="fsel" id="bkStat" onchange="loadBks()"><option value="">All Status</option><option>PENDING</option><option>CONFIRMED</option><option>IN_PROGRESS</option><option>COMPLETED</option><option>CANCELLED</option></select>
+        <input class="sinp" id="bkSearch" placeholder="Search booking # or customer..." oninput="searchBks()">
+      </div>
+      <div class="card"><div class="tw"><table>
+        <thead><tr><th>Booking #</th><th>Customer</th><th>Service</th><th>Vehicle</th><th>Date</th><th>Mechanic</th><th>Status</th><th>Cost</th><th>Actions</th></tr></thead>
+        <tbody id="bkTbl"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- MECHANICS -->
+    <div class="page" id="page-mechanics">
+      <div class="frow">
+        <button class="btn btn-b btn-sm" onclick="openMechM()">+ Add Mechanic</button>
+        <span id="mechStats" style="font-size:12px;color:var(--sub)"></span>
+      </div>
+      <div class="mg" id="mechGrid"></div>
+    </div>
+
+    <!-- CUSTOMERS -->
+    <div class="page" id="page-customers">
+      <div class="frow"><input class="sinp" id="usrSearch" placeholder="Search by name or email..." oninput="filterUsers()" style="max-width:320px"></div>
+      <div class="card"><div class="tw"><table>
+        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="usersTbl"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- VEHICLES -->
+    <div class="page" id="page-vehicles">
+      <div class="frow">
+        <select class="fsel" id="vehTypeF" onchange="filterVehs()"><option value="">All Types</option><option>CAR</option><option>BIKE</option><option>SCOOTER</option><option>SUV</option><option>TRUCK</option></select>
+        <input class="sinp" id="vehSearch" placeholder="Search reg or make..." oninput="filterVehs()">
+      </div>
+      <div class="card"><div class="tw"><table>
+        <thead><tr><th>Reg. Number</th><th>Owner</th><th>Make / Model</th><th>Type</th><th>Year</th><th>Fuel</th><th>Mileage</th></tr></thead>
+        <tbody id="vehTbl"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="page" id="page-services">
+      <div class="frow"><button class="btn btn-b btn-sm" onclick="openSvcM()">+ Add Service Type</button></div>
+      <div class="sg" id="svcGrid"></div>
+    </div>
+
+    <!-- COMPLAINTS -->
+    <div class="page" id="page-complaints">
+      <div class="frow">
+        <select class="fsel" id="cmpStat" onchange="loadCmps()"><option value="">All</option><option>OPEN</option><option>IN_REVIEW</option><option>RESOLVED</option><option>CLOSED</option></select>
+      </div>
+      <div class="card"><div class="tw"><table>
+        <thead><tr><th>ID</th><th>Customer</th><th>Subject</th><th>Booking</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+        <tbody id="cmpTbl"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div class="page" id="page-feedback">
+      <div class="card mb4"><div class="ch"><h3>Average Rating</h3></div><div class="cb" id="avgRating"></div></div>
+      <div class="card"><div class="tw"><table>
+        <thead><tr><th>Customer</th><th>Service</th><th>Rating</th><th>Review</th><th>Date</th><th>Actions</th></tr></thead>
+        <tbody id="fbTbl"></tbody>
+      </table></div></div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="page" id="page-notifications">
+      <div class="card"><div class="ch"><h3>Broadcast Notification</h3></div>
+        <div class="cb">
+          <div class="fr2 mb4">
+            <div class="fg" style="margin:0"><label>Send To</label>
+              <select id="notifTarget" onchange="g('specUsers').style.display=this.value==='specific'?'block':'none'"><option value="all">All Customers</option><option value="specific">Specific Users</option></select>
+            </div>
+            <div class="fg" style="margin:0"><label>Type</label>
+              <select id="notifType"><option value="GENERAL">General</option><option value="BOOKING_CONFIRMED">Booking Confirmed</option><option value="SERVICE_COMPLETED">Service Completed</option><option value="PAYMENT_SUCCESS">Payment Success</option></select>
+            </div>
+          </div>
+          <div class="fg" id="specUsers" style="display:none"><label>User IDs (comma-separated)</label><input id="notifUIDs" placeholder="1,2,5,10"></div>
+          <div class="fg"><label>Title</label><input id="notifTitle" placeholder="Notification title"></div>
+          <div class="fg" style="margin-bottom:14px"><label>Message</label><textarea id="notifMsg" placeholder="Write your message..."></textarea></div>
+          <button class="btn btn-b btn-sm" onclick="sendBroadcast()">📡 Send Broadcast</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="ov" id="mechOv">
+  <div class="modal">
+    <h2 id="mechMT">Add Mechanic</h2><input type="hidden" id="mechId">
+    <div class="fr2"><div class="fg" style="margin:0"><label>Full Name</label><input id="mN" placeholder="Vijay Patil"></div><div class="fg" style="margin:0"><label>Phone</label><input id="mPh" placeholder="9123456780"></div></div>
+    <div style="height:12px"></div>
+    <div class="fg"><label>Email</label><input id="mEm" type="email" placeholder="vijay@autocare.com"></div>
+    <div class="fr2"><div class="fg" style="margin:0"><label>Specialization</label><input id="mSp" placeholder="Engine Repair"></div><div class="fg" style="margin:0"><label>Experience (yrs)</label><input type="number" id="mEx" placeholder="5"></div></div>
+    <div style="height:12px"></div>
+    <div class="fg" style="margin:0"><label>Address</label><input id="mAd" placeholder="City, State"></div>
+    <div class="mf"><button class="btn btn-o" onclick="cOv('mechOv')">Cancel</button><button class="btn btn-b" onclick="saveMech()">Save</button></div>
+  </div>
+</div>
+
+<div class="ov" id="svcOv">
+  <div class="modal">
+    <h2 id="svcMT">Add Service Type</h2><input type="hidden" id="svcId">
+    <div class="fg"><label>Service Name</label><input id="sN" placeholder="Full Car Service"></div>
+    <div class="fg"><label>Description</label><textarea id="sD" placeholder="Describe the service..."></textarea></div>
+    <div class="fr2"><div class="fg" style="margin:0"><label>Cost (₹)</label><input type="number" id="sCost" placeholder="3500"></div><div class="fg" style="margin:0"><label>Duration (min)</label><input type="number" id="sDur" placeholder="240"></div></div>
+    <div style="height:12px"></div>
+    <div class="fg" style="margin:0"><label>Vehicle Type</label><select id="sVT"><option value="">All Vehicles</option><option value="CAR">Car</option><option value="BIKE">Bike</option><option value="SCOOTER">Scooter</option><option value="SUV">SUV</option><option value="TRUCK">Truck</option></select></div>
+    <div class="mf"><button class="btn btn-o" onclick="cOv('svcOv')">Cancel</button><button class="btn btn-b" onclick="saveSvc()">Save</button></div>
+  </div>
+</div>
+
+<div class="ov" id="assignOv">
+  <div class="modal" style="max-width:380px">
+    <h2>Assign Mechanic</h2><input type="hidden" id="assignBkId">
+    <p style="font-size:13px;color:var(--sub);margin-bottom:13px" id="assignBkNum"></p>
+    <div class="fg" style="margin:0"><label>Available Mechanic</label><select id="assignMechId"><option value="">-- Select --</option></select></div>
+    <div class="mf"><button class="btn btn-o" onclick="cOv('assignOv')">Cancel</button><button class="btn btn-g" onclick="doAssign()">Assign</button></div>
+  </div>
+</div>
+
+<div class="ov" id="statusOv">
+  <div class="modal" style="max-width:400px">
+    <h2>Update Booking Status</h2><input type="hidden" id="statusBkId">
+    <p style="font-size:13px;color:var(--sub);margin-bottom:13px" id="statusBkInfo"></p>
+    <div class="fg"><label>New Status</label><select id="newStatus" onchange="g('fcWrap').style.display=this.value==='COMPLETED'?'block':'none'"><option value="">-- Select --</option><option value="CONFIRMED">CONFIRMED</option><option value="IN_PROGRESS">IN_PROGRESS</option><option value="COMPLETED">COMPLETED</option><option value="CANCELLED">CANCELLED</option></select></div>
+    <div class="fg"><label>Technician Notes</label><textarea id="techNotes" placeholder="Service notes..."></textarea></div>
+    <div class="fg" id="fcWrap" style="display:none;margin:0"><label>Final Cost (₹)</label><input type="number" id="finalCost" placeholder="3500"></div>
+    <div class="mf"><button class="btn btn-o" onclick="cOv('statusOv')">Cancel</button><button class="btn btn-b" onclick="doUpdateStatus()">Update</button></div>
+  </div>
+</div>
+
+<div class="ov" id="cmpOv">
+  <div class="modal" style="max-width:470px">
+    <h2>Respond to Complaint</h2><input type="hidden" id="cmpId">
+    <div id="cmpDetail" style="margin-bottom:13px"></div>
+    <div class="fg"><label>Update Status</label><select id="cmpStat2"><option value="IN_REVIEW">IN_REVIEW</option><option value="RESOLVED">RESOLVED</option><option value="CLOSED">CLOSED</option></select></div>
+    <div class="fg" style="margin:0"><label>Admin Response</label><textarea id="cmpResp" placeholder="Write your response..."></textarea></div>
+    <div class="mf"><button class="btn btn-o" onclick="cOv('cmpOv')">Cancel</button><button class="btn btn-g" onclick="doResolveCmp()">Submit Response</button></div>
+  </div>
+</div>
+
+<div class="tc" id="tc"></div>
+<script src="js/admin.js"> </script>
+</body>
+</html>
