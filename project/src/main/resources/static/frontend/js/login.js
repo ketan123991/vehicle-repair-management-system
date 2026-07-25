@@ -1,4 +1,4 @@
-const API = 'http://localhost:8081/api/v1';
+const API = 'http://localhost:8080/api/v1';
 let ACTIVE_TAB = 'login';
 let pwdVisible = false;
 
