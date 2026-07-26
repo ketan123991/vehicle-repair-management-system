@@ -1,4 +1,4 @@
-const B = 'http://vehicle-repair-management-system-production.up.railway.app/api/v1';
+const B = 'https://vehicle-repair-management-system-production.up.railway.app/api/v1';
 let T = localStorage.getItem('cT'), ME = null, ABK = [], STAR = 0, SID = null, SD = {};
 
 async function init() {
