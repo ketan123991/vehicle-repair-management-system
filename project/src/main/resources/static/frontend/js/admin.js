@@ -1,5 +1,5 @@
 
-const B = 'vehicle-repair-management-system-production.up.railway.app/api/v1';
+const B = 'http://vehicle-repair-management-system-production.up.railway.app/api/v1';
 
 let T = localStorage.getItem('aT');
 let ME = null;
